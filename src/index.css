@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 4%;
+    --foreground: 160 100% 90%;
+
+    --card: 220 18% 7%;
+    --card-foreground: 160 30% 85%;
+
+    --popover: 220 18% 7%;
+    --popover-foreground: 160 30% 85%;
+
+    --primary: 160 100% 45%;
+    --primary-foreground: 220 20% 4%;
+
+    --secondary: 220 15% 12%;
+    --secondary-foreground: 160 30% 80%;
+
+    --muted: 220 15% 10%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 280 80% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 20% 4%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 220 20% 4%;
+
+    --info: 200 95% 55%;
+    --info-foreground: 220 20% 4%;
+
+    --border: 220 15% 14%;
+    --input: 220 15% 14%;
+    --ring: 160 100% 45%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 220 20% 5%;
+    --sidebar-foreground: 160 30% 80%;
+    --sidebar-primary: 160 100% 45%;
+    --sidebar-primary-foreground: 220 20% 4%;
+    --sidebar-accent: 220 15% 10%;
+    --sidebar-accent-foreground: 160 30% 85%;
+    --sidebar-border: 220 15% 12%;
+    --sidebar-ring: 160 100% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', sans-serif;
+  }
+
+  code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Cyber glow effects */
+.glow-primary {
+  box-shadow: 0 0 20px hsl(160 100% 45% / 0.15), 0 0 60px hsl(160 100% 45% / 0.05);
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px hsl(280 80% 55% / 0.15), 0 0 60px hsl(280 80% 55% / 0.05);
+}
+
+.glow-destructive {
+  box-shadow: 0 0 20px hsl(0 72% 51% / 0.15);
+}
+
+/* Scanline effect */
+.scanline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    hsl(160 100% 45% / 0.03) 2px,
+    hsl(160 100% 45% / 0.03) 4px
+  );
+  pointer-events: none;
+}
+
+/* Grid background */
+.cyber-grid {
+  background-image:
+    linear-gradient(hsl(160 100% 45% / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(160 100% 45% / 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
